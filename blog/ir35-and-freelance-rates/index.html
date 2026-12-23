@@ -29,7 +29,7 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
   "@type": "Article",
   "headline": "Freelance Rates and IR35 – Adjust Your Client Quote",
   "datePublished": "2026-03-21",
-  "dateModified": "2026-04-25",
+  "dateModified": "2026-12-23",
   "author": {
     "@type": "Organization",
     "name": "Freelance Rate Calculator",
@@ -183,8 +183,8 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
 <div class="hero"><div class="hero-inner">
   <div class="hero-badge">⚖️ IR35 &amp; Tax</div>
   <h1>IR35 Day Rate Calculator: Inside vs Outside Take-Home (UK)</h1>
-  <p class="hero-sub">IR35 can cut your take-home by 20–30% from the same gross day rate. Use the calculator below to see the real difference — and find out how much more you need to charge for inside-IR35 engagements.</p>
-  <div class="hero-meta"><span>📅 March 2026</span><span>⏱ 8 min read</span></div>
+  <p class="hero-sub">Inside IR35, the same gross day rate usually leaves you with less. How much less depends on the rate — use the calculator below to see the difference and the inside-IR35 rate that would match it.</p>
+  <div class="hero-meta"><span>📅 Updated December 2026</span><span>⏱ 8 min read</span></div>
 </div></div>
 
 <div class="page-wrap"><div class="article-layout">
@@ -212,16 +212,16 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
       <div class="result-row"><span>Gross revenue</span><span id="outsideGross">—</span></div>
       <div class="result-row"><span>Corporation tax (est.)</span><span id="outsideCT">—</span></div>
       <div class="result-row"><span>Income tax + NI</span><span id="outsidePAYE">—</span></div>
-      <div class="result-row"><span>Effective rate</span><span id="outsideRate">—</span></div>
+      <div class="result-row"><span>You keep</span><span id="outsideRate">—</span></div>
     </div>
     <div class="result-card inside">
       <h4>⚠️ Inside IR35 (Umbrella)</h4>
       <div class="result-big" id="insideTakeHome">—</div>
       <div style="font-size:0.78rem;color:var(--red);margin-bottom:10px;">Estimated annual take-home</div>
       <div class="result-row"><span>Gross revenue</span><span id="insideGross">—</span></div>
-      <div class="result-row"><span>Employer NI (12.8%)</span><span id="insideEmployerNI">—</span></div>
+      <div class="result-row"><span>Employer NI (15%)</span><span id="insideEmployerNI">—</span></div>
       <div class="result-row"><span>Income tax + Employee NI</span><span id="insidePAYE">—</span></div>
-      <div class="result-row"><span>Effective rate</span><span id="insideRate">—</span></div>
+      <div class="result-row"><span>You keep</span><span id="insideRate">—</span></div>
     </div>
   </div>
   <div class="uplift-banner">
@@ -230,7 +230,7 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
       <div class="value" id="annualDiff">—</div>
     </div>
     <div>
-      <div class="label">Day rate uplift needed (inside IR35)</div>
+      <div class="label">Inside-IR35 rate to match</div>
       <div class="value" id="upliftNeeded">—</div>
     </div>
     <div>
@@ -238,12 +238,12 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
       <div class="value" id="pctDiff">—</div>
     </div>
   </div>
-  <p class="ir35-note">Estimates only — assumes standard personal allowance (£12,570) and UK income tax bands aligned with <strong>2026/27</strong> (frozen thresholds as commonly applied). No pension contributions, expenses, or accountant savings included. For a precise calculation including your exact circumstances, use the <a href="https://ir35guide.co.uk" target="_blank" rel="noopener">IR35 Guide calculator</a>.</p>
+  <p class="ir35-note">Estimates only, using <strong>2026/27</strong> rates for England, Wales and Northern Ireland (Scottish income tax differs). Outside IR35 assumes one-director limited company, £1,500 accountancy, no Employment Allowance and all profit paid out as dividends. Inside IR35 assumes an umbrella charging £25 a week, with employer NI paid out of your rate. No pension, expenses, student loan or holiday-pay differences, and no apprenticeship levy. Check your own position with an accountant or the <a href="https://ir35guide.co.uk" target="_blank" rel="noopener">IR35 Guide calculator</a>.</p>
 </div>
 
 <h2 id="what-is-ir35">What Is IR35 and Why Does It Matter for Your Rate?</h2>
 <p>IR35 — formally the Intermediaries Legislation — is UK tax law designed to prevent what HMRC calls "disguised employment". The core question is simple: if you removed the limited company from the picture, would you look and behave like an employee of your client?</p>
-<p>If the answer is yes, you're "inside IR35" — and your income from that contract is taxed as employment income, not as business income. That distinction is financially enormous. An outside-IR35 contractor operating efficiently through a limited company might keep 70–75p of every £1 they earn. An inside-IR35 contractor using an umbrella company might keep just 55–62p of every £1 — from exactly the same gross day rate.</p>
+<p>If the answer is yes, you're "inside IR35" — and your income from that contract is taxed as employment income, not as business income. That distinction is financially enormous. At £500 a day for 220 days in 2026/27, we estimate an outside-IR35 contractor with a limited company keeps about 63p of every £1, and an inside-IR35 contractor using an umbrella about 60p, from exactly the same gross day rate.</p>
 
 <div class="callout callout-amber">
   <div class="callout-title">⚠️ IR35 Applies Per Contract, Not Per Person</div>
@@ -257,33 +257,34 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
     <thead><tr><th>Factor</th><th>Outside IR35</th><th>Inside IR35</th></tr></thead>
     <tbody>
       <tr><td>Taxed as</td><td>Business owner (dividends + salary)</td><td>Employee (PAYE)</td></tr>
-      <tr><td>Employer NI</td><td>Not payable on dividends</td><td>~12.8% deducted before you receive payment</td></tr>
+      <tr><td>Employer NI</td><td>Not payable on dividends</td><td>15% above £5,000 a year, usually taken out of your rate</td></tr>
       <tr><td>Pension</td><td>Via company contributions (tax efficient)</td><td>Umbrella may offer workplace pension</td></tr>
       <tr><td>Expenses</td><td>Can claim legitimate business expenses</td><td>Very limited — no travel to site</td></tr>
       <tr><td>Typical vehicle</td><td>Personal Service Company (Ltd)</td><td>Umbrella company or Ltd (taxed as employee)</td></tr>
-      <tr><td>Take-home (£500/day est.)</td><td>~£68,000–£72,000/yr</td><td>~£52,000–£57,000/yr</td></tr>
+      <tr><td>Take-home (£500/day est.)</td><td>~£69,200/yr</td><td>~£65,900/yr</td></tr>
       <tr><td>Admin burden</td><td>Higher (accounts, corporation tax)</td><td>Lower (umbrella handles payroll)</td></tr>
     </tbody>
   </table>
 </div>
 
 <h2 id="rate-uplift">How Much Extra Should You Charge Inside IR35?</h2>
-<p>The standard rule of thumb is to add <strong>25–30% to your outside-IR35 rate</strong> for an equivalent inside-IR35 engagement. At lower day rates the uplift needed is slightly less; at higher rates where you'd otherwise pay higher-rate dividends, it can exceed 30%.</p>
+<p>There is no single percentage. Since April 2026 dividend tax has been higher, so the gap between inside and outside is smaller than older rules of thumb suggest. On our assumptions the rise needed to keep the same take-home runs from about 2% to about 14% for day rates between £300 and £800, and it does not move in a straight line.</p>
 
 <div class="table-wrap">
   <table>
-    <thead><tr><th>Outside IR35 Rate</th><th>Equivalent Inside IR35 Rate</th><th>Annual Difference</th></tr></thead>
+    <thead><tr><th>Day rate</th><th>Take-home outside IR35</th><th>Take-home inside IR35</th><th>Rise needed inside</th></tr></thead>
     <tbody>
-      <tr><td>£300/day</td><td>~£385/day</td><td>~£14,000/yr less take-home if no uplift</td></tr>
-      <tr><td>£400/day</td><td>~£510/day</td><td>~£16,000/yr less take-home if no uplift</td></tr>
-      <tr><td>£500/day</td><td>~£640/day</td><td>~£18,000/yr less take-home if no uplift</td></tr>
-      <tr><td>£600/day</td><td>~£780/day</td><td>~£20,000/yr less take-home if no uplift</td></tr>
-      <tr><td>£700/day</td><td>~£910/day</td><td>~£22,000/yr less take-home if no uplift</td></tr>
+      <tr><td>£300/day</td><td>~£48,400</td><td>~£43,700</td><td>+14%</td></tr>
+      <tr><td>£400/day</td><td>~£58,800</td><td>~£54,800</td><td>+9%</td></tr>
+      <tr><td>£500/day</td><td>~£69,200</td><td>~£65,900</td><td>+7%</td></tr>
+      <tr><td>£600/day</td><td>~£79,100</td><td>~£74,100</td><td>+11%</td></tr>
+      <tr><td>£700/day</td><td>~£86,100</td><td>~£82,600</td><td>+5%</td></tr>
+      <tr><td>£800/day</td><td>~£94,400</td><td>~£92,700</td><td>+2%</td></tr>
     </tbody>
   </table>
 </div>
 
-<p>These are estimates. For your specific situation — including whether you draw a salary from your company, your pension contributions, and any legitimate business expenses — use the <a href="https://ir35guide.co.uk" target="_blank" rel="noopener">IR35 Guide</a> for a precise take-home calculation.</p>
+<p>These are estimates for 2026/27 based on 220 billable days, on the assumptions listed under the calculator. Pension contributions, business expenses, other income and Scottish tax can all change the answer, and so can holiday pay and the apprenticeship levy if your umbrella deducts it. The <a href="https://ir35guide.co.uk" target="_blank" rel="noopener">IR35 Guide</a> has more detail.</p>
 
 <h2 id="status-tests">How Is IR35 Status Determined?</h2>
 <p>IR35 status comes down to three key employment tests — drawn from case law and applied by HMRC:</p>
@@ -304,20 +305,20 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
 <ul>
   <li><strong>Large and medium private sector clients:</strong> The end-client determines status and issues a Status Determination Statement (SDS). You can challenge it but cannot override it.</li>
   <li><strong>Public sector clients:</strong> The end-client always determines status — this has been the case since April 2017.</li>
-  <li><strong>Small private sector clients:</strong> You (through your limited company) still determine your own status. A small company is defined as meeting two of: turnover under £10.2m, balance sheet under £5.1m, fewer than 50 employees.</li>
+  <li><strong>Small private sector clients:</strong> You (through your limited company) still determine your own status. For financial years starting on or after 6 April 2025, a company is small if it meets at least two of: turnover of no more than £15m, a balance sheet total of no more than £7.5m, and no more than 50 employees. Because of how the timing rules work, the earliest tax year in which the higher limits change who decides your IR35 status is 2027/28 (<a href="https://www.gov.uk/hmrc-internal-manuals/employment-status-manual/esm10006a" target="_blank" rel="noopener">HMRC guidance</a>).</li>
 </ul>
 
 <h2 id="your-rate">Calculating Your Rate for IR35 Contracts</h2>
-<p>First, establish your minimum viable rate using our <a href="/">Freelance Rate Calculator</a> — plug in your income target, expenses, and working hours. That gives you your outside-IR35 floor. Then, for inside-IR35 engagements, apply the 25–30% uplift from that baseline.</p>
+<p>First, establish your minimum viable rate using our <a href="/">Freelance Rate Calculator</a> — plug in your income target, expenses, and working hours. That gives you your outside-IR35 floor. Then, for inside-IR35 engagements, use the calculator above to find the rate that matches that baseline.</p>
 <p>Remember: inside IR35 you lose the ability to claim many business expenses. Add an estimate of your normal annual expenses (software, training, equipment) back into your income requirement before calculating the uplift — because you'll need to fund those from net pay rather than pre-tax business revenue.</p>
 
 <h2 id="faq">Frequently Asked Questions</h2>
 
 <h3>What is IR35 and how does it affect my day rate?</h3>
-<p>IR35 is UK tax legislation that determines whether a contractor is taxed as an employee or as a self-employed business owner. Inside IR35, income from that contract is subject to PAYE tax and National Insurance, reducing your take-home by roughly 20–30% compared to outside IR35 at the same gross day rate.</p>
+<p>IR35 is UK tax legislation that determines whether a contractor is taxed as an employee or as a self-employed business owner. Inside IR35, income from that contract is subject to PAYE tax and National Insurance, usually leaving you with less than outside IR35 at the same gross day rate. On our 2026/27 assumptions, at £500 a day over 220 days the difference is about £3,400 a year, or about 5%.</p>
 
 <h3>How much more should I charge if inside IR35?</h3>
-<p>Add approximately 25–30% to your outside-IR35 equivalent rate. If you'd normally charge £500/day outside IR35, an inside-IR35 engagement should be quoted at around £625–£650/day to achieve equivalent net income. Use the calculator above for personalised estimates.</p>
+<p>It depends on your rate. On our 2026/27 assumptions, someone who would charge £500/day outside IR35 needs about £535/day inside (about 7% more) for the same take-home. Allow more for any expenses or benefits you would lose, and use the calculator above for your own figures.</p>
 
 <h3>Who decides if I'm inside or outside IR35?</h3>
 <p>For medium and large private sector clients (and all public sector), the end-client makes the determination using a Status Determination Statement. For small private sector clients, you determine your own status. HMRC's CEST tool can help but is not legally definitive.</p>
@@ -343,7 +344,7 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
   </div>
   <div class="sidebar-card">
     <h3>🧮 Calculate Your Base Rate</h3>
-    <p style="font-size:0.84rem;color:var(--text-light);margin-bottom:12px;">Find your minimum viable outside-IR35 rate first — then apply the IR35 uplift.</p>
+    <p style="font-size:0.84rem;color:var(--text-light);margin-bottom:12px;">Find your minimum viable outside-IR35 rate first — then check the matching inside-IR35 rate.</p>
     <a href="/" class="sidebar-cta">Open Rate Calculator →</a>
   </div>
   <div class="sidebar-card" style="background:#1f2937;border-color:#374151;">
@@ -389,66 +390,89 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
 function fmt(n){return'£'+Math.round(n).toLocaleString('en-GB');}
 function pct(n){return Math.round(n)+'%';}
 
+// 2026/27 rates, England, Wales and Northern Ireland
+var PA=12570, BASIC_BAND=37700, ADDITIONAL=125140;
+function allowance(total){return Math.max(0,PA-Math.max(0,total-100000)/2);}
+function incomeTaxOn(pay){
+  var t=Math.max(0,pay-allowance(pay));
+  return Math.min(t,BASIC_BAND)*0.20
+    +Math.max(0,Math.min(t,ADDITIONAL)-BASIC_BAND)*0.40
+    +Math.max(0,t-ADDITIONAL)*0.45;
+}
+function employeeNIOn(pay){return Math.max(0,Math.min(pay,50270)-12570)*0.08+Math.max(0,pay-50270)*0.02;}
+function employerNIOn(pay){return Math.max(0,pay-5000)*0.15;}
+function corpTax(p){
+  if(p<=0)return 0;
+  if(p<=50000)return p*0.19;
+  if(p>=250000)return p*0.25;
+  return p*0.25-(250000-p)*3/200; // marginal relief
+}
+function dividendTax(salary,div){
+  var pa=allowance(salary+div);
+  var salaryTaxable=Math.max(0,salary-pa);
+  var taxable=Math.max(0,div-Math.max(0,pa-salary));
+  var pos=salaryTaxable, free=500, tax=0;
+  var bands=[[BASIC_BAND,0.1075],[ADDITIONAL,0.3575],[Infinity,0.3935]];
+  for(var i=0;i<bands.length&&taxable>0;i++){
+    var room=Math.max(0,bands[i][0]-pos), use=Math.min(room,taxable), nil=Math.min(free,use);
+    tax+=(use-nil)*bands[i][1];
+    free-=nil; pos+=use; taxable-=use;
+  }
+  return tax;
+}
+// Outside IR35: own limited company, \u00a31,500 accountancy, all profit paid as dividends
+function outsideIR35(gross){
+  var best=null;
+  [5000,12570].forEach(function(wanted){
+    var salary=Math.min(wanted,Math.max(0,gross-1500));
+    var erNI=employerNIOn(salary);
+    var profit=Math.max(0,gross-1500-salary-erNI);
+    var ct=corpTax(profit), div=profit-ct;
+    var salaryTax=Math.max(0,salary-allowance(salary+div))*0.20; // dividends can taper the allowance
+    var personalTax=salaryTax+employeeNIOn(salary)+dividendTax(salary,div);
+    var takeHome=Math.max(0,salary+div-personalTax);
+    if(!best||takeHome>best.takeHome)best={takeHome:takeHome,ct:ct,erNI:erNI,personalTax:personalTax};
+  });
+  return best;
+}
+// Inside IR35: umbrella, \u00a325 a week margin, employer NI paid out of your rate
+function insideIR35(gross){
+  var pot=Math.max(0,gross-1100);
+  var pay=pot>5000?(pot+750)/1.15:pot;
+  var erNI=employerNIOn(pay), it=incomeTaxOn(pay), ee=employeeNIOn(pay);
+  return {takeHome:pay-it-ee,erNI:erNI,incomeTax:it,eeNI:ee};
+}
+
 function calcIR35(){
-  var dayRate=parseFloat(document.getElementById('dayRate').value)||500;
-  var days=parseFloat(document.getElementById('daysYear').value)||220;
+  var dayRate=Math.max(0,parseFloat(document.getElementById('dayRate').value)||0);
+  var days=Math.max(0,parseFloat(document.getElementById('daysYear').value)||0);
   var gross=dayRate*days;
+  var out=outsideIR35(gross), ins=insideIR35(gross);
+  var set=function(id,v){document.getElementById(id).textContent=v;};
 
-  // --- Outside IR35 (Ltd Co, simple model) ---
-  // Salary = personal allowance (£12,570), dividends = rest after corp tax
-  var salary=12570;
-  var corpProfit=gross-salary; // simplified: salary is deductible
-  var ct=corpProfit>50000?corpProfit*0.25:corpProfit*0.19; // 19% small profits, 25% main rate
-  var availableForDivs=corpProfit-ct;
-  // Income tax on dividends: £500 allowance, then 8.75% basic up to £50,270, 33.75% higher
-  var divAllowance=500;
-  var basicDivRoom=Math.max(0,50270-salary);
-  var taxableDivs=Math.max(0,availableForDivs-divAllowance);
-  var basicDivTax=Math.min(taxableDivs,basicDivRoom)*0.0875;
-  var higherDivTax=Math.max(0,taxableDivs-basicDivRoom)*0.3375;
-  var outsideTax=basicDivTax+higherDivTax;
-  // NI Class 4 on salary (above PA = 0 since salary = PA)
-  var outsideNI=0; // salary at PA = no NI
-  var outsideTotal=salary+availableForDivs-outsideTax-outsideNI;
+  set('outsideTakeHome',fmt(out.takeHome));
+  set('outsideGross',fmt(gross));
+  set('outsideCT',fmt(out.ct));
+  set('outsidePAYE',fmt(out.personalTax+out.erNI));
+  set('outsideRate',pct(gross?out.takeHome/gross*100:0));
 
-  document.getElementById('outsideTakeHome').textContent=fmt(outsideTotal);
-  document.getElementById('outsideGross').textContent=fmt(gross);
-  document.getElementById('outsideCT').textContent=fmt(ct);
-  document.getElementById('outsidePAYE').textContent=fmt(outsideTax);
-  document.getElementById('outsideRate').textContent=pct((1-(outsideTax+ct)/gross)*100);
+  set('insideTakeHome',fmt(ins.takeHome));
+  set('insideGross',fmt(gross));
+  set('insideEmployerNI',fmt(ins.erNI));
+  set('insidePAYE',fmt(ins.incomeTax+ins.eeNI));
+  set('insideRate',pct(gross?ins.takeHome/gross*100:0));
 
-  // --- Inside IR35 (Umbrella) ---
-  // Employer NI at 13.8% applied first (gross is treated as employment cost)
-  var empNIRate=0.138;
-  var grossForEmployee=gross/(1+empNIRate); // back-calculate employee gross
-  var employerNI=gross-grossForEmployee;
-  // Employee gross = grossForEmployee
-  // Income tax on employee gross
-  var pa=12570;
-  var taxable=Math.max(0,grossForEmployee-pa);
-  var basicTax=Math.min(taxable,37700)*0.20;
-  var higherTax=Math.max(0,taxable-37700)*0.40;
-  var incomeTax=basicTax+higherTax;
-  // Employee NI: 8% on £12,570-£50,270, 2% above
-  var eeNI1=Math.min(Math.max(0,grossForEmployee-12570),37700)*0.08;
-  var eeNI2=Math.max(0,grossForEmployee-50270)*0.02;
-  var employeeNI=eeNI1+eeNI2;
-  var insideTotal=grossForEmployee-incomeTax-employeeNI;
+  var diff=out.takeHome-ins.takeHome;
+  set('annualDiff',fmt(Math.abs(diff))+'/yr');
+  set('pctDiff',out.takeHome>0?Math.round(Math.abs(diff)/out.takeHome*100)+'% '+(diff>=0?'less':'more')+' inside':'\u2014');
 
-  document.getElementById('insideTakeHome').textContent=fmt(insideTotal);
-  document.getElementById('insideGross').textContent=fmt(gross);
-  document.getElementById('insideEmployerNI').textContent=fmt(employerNI);
-  document.getElementById('insidePAYE').textContent=fmt(incomeTax+employeeNI);
-  document.getElementById('insideRate').textContent=pct((1-(incomeTax+employeeNI+employerNI)/gross)*100);
-
-  // Difference
-  var diff=outsideTotal-insideTotal;
-  document.getElementById('annualDiff').textContent=fmt(diff)+'/yr';
-  // Uplift: what day rate inside IR35 = outsideTotal take-home?
-  // outsideTotal from insideTotal requires iterating, approximate:
-  var upliftPct=Math.round((diff/insideTotal)*100);
-  document.getElementById('upliftNeeded').textContent='+'+upliftPct+'% (≈ '+fmt(dayRate*(1+upliftPct/100))+'/day)';
-  document.getElementById('pctDiff').textContent=Math.round((diff/outsideTotal)*100)+'% less take-home';
+  // Find the inside-IR35 day rate that gives the same take-home as outside
+  if(!gross||!days){set('upliftNeeded','\u2014');return;}
+  var lo=0, hi=gross*3+10000;
+  for(var k=0;k<60;k++){var mid=(lo+hi)/2; if(insideIR35(mid).takeHome<out.takeHome){lo=mid;}else{hi=mid;}}
+  var rate=hi/days;
+  var up=Math.round((rate/dayRate-1)*100);
+  set('upliftNeeded',(up>=0?'+':'')+up+'% (\u2248 '+fmt(rate)+'/day)');
 }
 
 document.getElementById('dayRate').addEventListener('input',calcIR35);

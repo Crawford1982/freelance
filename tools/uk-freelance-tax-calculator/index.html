@@ -196,12 +196,23 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
       <div class="toggle-row">
         <div>
           <div class="toggle-label">Student Loan repayments?</div>
-          <div class="toggle-sub">Plan 2 (most graduates post-2012)</div>
+          <div class="toggle-sub">Choose your plan below</div>
         </div>
         <label class="toggle-switch">
           <input type="checkbox" id="studentLoan">
           <span class="toggle-slider"></span>
         </label>
+      </div>
+
+      <div id="planField" class="field-group" style="display:none;">
+        <label for="loanPlan">Repayment plan</label>
+        <select id="loanPlan">
+            <option value="26900">Plan 1</option>
+            <option value="29385" selected>Plan 2</option>
+            <option value="33795">Plan 4 (Scotland)</option>
+            <option value="25000">Plan 5</option>
+            <option value="21000">Postgraduate loan</option>
+        </select>
       </div>
 
       <div class="toggle-row">
@@ -253,7 +264,7 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
       <span class="breakdown-amount negative" id="resNI4">—</span>
     </div>
     <div id="resStudentLoanRow" class="breakdown-row" style="display:none;">
-      <span class="breakdown-label">Student loan (Plan 2)</span>
+      <span class="breakdown-label" id="resLoanLabel">Student loan (Plan 2)</span>
       <span class="breakdown-amount negative" id="resStudentLoan">—</span>
     </div>
     <div class="breakdown-row" style="border-top:2px solid rgba(255,255,255,0.2);margin-top:6px;padding-top:14px;">
@@ -386,31 +397,31 @@ function calcTax(){
     var additionalTax=Math.max(0,taxable-basicBand-higherBandWidth)*0.45;
     incomeTax=basicTax+higherTax+additionalTax;
   } else {
-    // Scottish rates (approx — same bands structure; verify annually)
-    var sr=0;
-    if(taxable>0) sr+=Math.min(taxable,2162)*0.19;
-    if(taxable>2162) sr+=Math.min(taxable-2162,11909)*0.20;
-    if(taxable>14071) sr+=Math.min(taxable-14071,17973)*0.21;
-    if(taxable>32044) sr+=Math.min(taxable-32044,18000)*0.42;
-    if(taxable>50044) sr+=Math.min(taxable-50044,25140)*0.45;
-    if(taxable>75183) sr+=Math.max(0,taxable-75183)*0.48;
-    incomeTax=sr;
+    // Scottish 2026/27 bands, on taxable income after the personal allowance
+    var bands=[[3967,0.19],[16956,0.20],[31092,0.21],[62430,0.42],[125140,0.45],[Infinity,0.48]];
+    var from=0;
+    for(var i=0;i<bands.length;i++){
+      incomeTax+=Math.max(0,Math.min(taxable,bands[i][0])-from)*bands[i][1];
+      from=bands[i][0];
+    }
   }
 
-  // Class 4 NI on original gross (NI not affected by pension contributions in same way)
+  // Class 4 NI is charged on profit before personal pension contributions
   var ni4Lower=12570;var ni4Upper=50270;
-  var ni4a=Math.min(Math.max(0,taxableGross-ni4Lower),ni4Upper-ni4Lower)*0.06;
-  var ni4b=Math.max(0,taxableGross-ni4Upper)*0.02;
+  var ni4a=Math.min(Math.max(0,gross-ni4Lower),ni4Upper-ni4Lower)*0.06;
+  var ni4b=Math.max(0,gross-ni4Upper)*0.02;
   var ni4=ni4a+ni4b;
 
-  // Student Loan Plan 2: 9% above £27,295
+  // Student loan 2026/27: 9% above the plan threshold (postgraduate: 6% above £21,000)
+  var planSelect=document.getElementById('loanPlan');
+  var threshold=parseFloat(planSelect.value);
   var studentLoan=0;
-  if(hasStudentLoan){studentLoan=Math.max(0,gross-27295)*0.09;}
+  if(hasStudentLoan){studentLoan=Math.max(0,gross-threshold)*(threshold===21000?0.06:0.09);}
 
   var totalDeductions=incomeTax+ni4+studentLoan;
   var takeHome=gross-totalDeductions-pension;
   var effectiveRate=gross>0?(totalDeductions/gross*100):0;
-  var setAside=(totalDeductions+pension)/12;
+  var setAside=totalDeductions/12;
 
   // Update UI
   document.getElementById('takeHome').textContent=fmt(takeHome);
@@ -426,6 +437,8 @@ function calcTax(){
   document.getElementById('resPension').textContent=hasPension?'-'+fmt(pension):'—';
 
   // Student loan row
+  document.getElementById('planField').style.display=hasStudentLoan?'block':'none';
+  document.getElementById('resLoanLabel').textContent=threshold===21000?'Postgraduate loan':'Student loan ('+planSelect.options[planSelect.selectedIndex].text+')';
   document.getElementById('resStudentLoanRow').style.display=hasStudentLoan?'flex':'none';
   document.getElementById('resStudentLoan').textContent=hasStudentLoan?'-'+fmt(studentLoan):'—';
 }
@@ -448,6 +461,7 @@ function trackUkTaxInput(){
     calcTax();
   });
 });
+document.getElementById('loanPlan').addEventListener('change',calcTax);
 document.getElementById('taxYear').addEventListener('change',function(){
   gaEventTax('uk_tax_year_change',{tax_year:this.value});
   calcTax();
